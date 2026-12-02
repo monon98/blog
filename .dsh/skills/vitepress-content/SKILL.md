@@ -63,6 +63,7 @@ Content is written in Chinese (中文). Maintain this convention for all new con
 - Each question should have a clear, concise answer
 - Include code examples where applicable
 - Use consistent heading hierarchy
+- **Do not abbreviate answers to save tokens.** Each Q&A must be fully expanded (原理说明 + 代码示例 + 权衡与最佳实践 + 常见误区); token budget is never a reason to shorten content.
 
 ### Link management
 

@@ -61,6 +61,13 @@ Brief summary.
 ## 2. Next Section...
 ```
 
+### 3.1. Answer depth (mandatory)
+
+- **Do not abbreviate answers to save tokens.** Each Q&A must be fully expanded: 原理说明 + 代码示例 + 权衡与最佳实践 + 常见误区.
+- Use tables, code blocks, and lists; provide runnable, version-current examples.
+- A one-line summary is insufficient; the `::: details` block must contain substantive depth.
+- Token budget is never a reason to shorten content — the blog is the deliverable.
+
 ### 4. Quality checklist
 
 Before finalizing:
