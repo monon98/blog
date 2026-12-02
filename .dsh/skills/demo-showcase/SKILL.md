@@ -191,7 +191,7 @@ const value = 100
 - 分组：<article|visual|interview|widget>，案例名 <name>，中文标题 <标题>
 - 形态：Vue 组件 / 原生 HTML（二选一）
 - 功能描述：<一段描述>
-- 按 .opencode/skills/demo-showcase/SKILL.md 模板产出：
+- 按 .dsh/skills/demo-showcase/SKILL.md 模板产出：
   · Vue：src/components/<group>/<name>.vue（只 import vue，可移植）
   · HTML：src/public/html/<group>/<name>.html（单文件自包含）
   · 展示：追加到 src/showcase/<group>.md（HTML 用 <HtmlFrame>）

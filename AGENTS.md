@@ -69,7 +69,7 @@ Sidebar in `.vitepress/sidebar.ts` auto-generates from the filesystem. File/dire
 ## Gotchas
 
 - 原生 HTML 案例必须放 `src/public/html/<group>/`（ASCII kebab-case）才能被 iframe 内嵌；`src/html/` 不进 dist 且目录已移除（原 `imgFallback.js.js` 指令源码并入 `widget/img-fallback.html`）
-- 案例分组与详情页规范见 `.opencode/skills/demo-showcase/SKILL.md`（article / visual / interview / widget 四组；§11 详情页模板）
+- 案例分组与详情页规范见 `.dsh/skills/demo-showcase/SKILL.md`（article / visual / interview / widget 四组；§11 详情页模板）
 - The `scripts/` directory is empty — don't rely on any script tooling
 - No `.env` files or environment variables configured
 - **`pnpm preview` 会缓存启动时刻的文件列表**：启动后新建的页面一律 404（症状像"没有构建出页面"）。重新 build 后必须重启 preview 才能看到新页面
@@ -79,7 +79,7 @@ Sidebar in `.vitepress/sidebar.ts` auto-generates from the filesystem. File/dire
 - 侧边栏每个子目录会显示一个多余的 "index" 条目（`index.md` 的既有行为），guide/interview 均如此，属已知非 bug
 - **`@leelaa/vitepress-plugin-extended` 的引入方式被 config.mts 的 regex alias 限定**：只能 `import ToSpeech from '包名'`（默认导入，被直连到 `dist/ToSpeech.js`）——从库入口 `index.js` 导入会拖入 mermaid/three/d3（主题 chunk 曾膨胀到 1053KB）；`<ToSpeech>` 使用前必包 `<ClientOnly>`——其 setup 的 immediate watch 会调 `stop()` 裸读 `speechSynthesis`，SSR 必抛 ReferenceError
 - **PowerShell 5.1 跑含中文的 `.ps1` 必须先重存 UTF-8 with BOM**（无 BOM 时源码中文被按 ANSI 读，字符串匹配/拼接全挂）；核对类脚本输出用 `Write-Host` 而非 `Write-Output`（后者会把函数返回值混进结果）；脚本内字符串插值访问成员要写 `$($obj.prop)`；**别名优先级高于函数——脚本函数禁用 `ren/mv/cp/rm` 等别名名**（曾定义 `function Ren` 想做批量重命名，调用 `Ren $dir $map` 实际执行的是 Rename-Item，把整个目录改名成 `$map.ToString()` 即 `System.Collections.Specialized.OrderedDictionary`，教训：先 `Get-Alias` 确认、函数名用 `Invoke-xxx` 前缀）
-- **力扣题面从 leetcode.cn GraphQL 抓**（列表 `problemsetQuestionList{ total questions{...} }`、单题 `question(titleSlug)`、必须带 Referer、introspection 被禁、VIP 题题面双语 NULL）及大批量题页生产流程，见 `.opencode/skills/content-creation/SKILL.md` §「大批量力扣题页生产」
+- **力扣题面从 leetcode.cn GraphQL 抓**（列表 `problemsetQuestionList{ total questions{...} }`、单题 `question(titleSlug)`、必须带 Referer、introspection 被禁、VIP 题题面双语 NULL）及大批量题页生产流程，见 `.dsh/skills/content-creation/SKILL.md` §「大批量力扣题页生产」
 
 ## Session history
 
@@ -92,7 +92,7 @@ Sidebar in `.vitepress/sidebar.ts` auto-generates from the filesystem. File/dire
   - 核对脚本两个固有误报源：CRLF 行尾（split 用 `/\r?\n/`）、围栏内 `10^5`/`3 * 10^4` 的 `^`/`*` 是正文（诊断时必须先剥围栏与行内 code）
   - 过程中抓出的真实转录错误均靠「题面逐行按序比对」发现：11/04 示例解释 `"ab"` 误写 `"abc"`、15/05 省份数量题面在素材侧偶发截断（重抓原始 HTML 补齐 6 条提示）
 - `f2f349f` → `763882a` → `31a4e0e` → `4be3b1b` 力扣 JS 专项 67 题收录至 `src/docs/code/04. 力扣 JS 专项/` 并替换 02 前端编程题中 21 道相似题（全部未 push）：
-  - 经验已沉淀到 `.opencode/skills/content-creation/SKILL.md` §「大批量力扣题页生产」：leetcode.cn GraphQL 查询模板与字段坑（`problemsetQuestionList{ total questions }`、单题无 `frontendQuestionId/paidOnly`、introspection 禁用、必须带 Referer）、VIP 30 题官方题面双语 NULL → 用 doocs/walkccc 镜像站核对后整理题面 + 页首标注块
+  - 经验已沉淀到 `.dsh/skills/content-creation/SKILL.md` §「大批量力扣题页生产」：leetcode.cn GraphQL 查询模板与字段坑（`problemsetQuestionList{ total questions }`、单题无 `frontendQuestionId/paidOnly`、introspection 禁用、必须带 Referer）、VIP 30 题官方题面双语 NULL → 用 doocs/walkccc 镜像站核对后整理题面 + 页首标注块
   - 分批生产模式：一份生产规范 spec + 按分类切的 `catNN.json` 素材 + 每分类一个子代理并行写题页（禁建 index/禁跑 build）+ 索引由脚本从素材统一生成 + 只读核对脚本（文件名/H1/头部行/章节/围栏配对/围栏外 `{{}}` 与 HTML 残留/索引死链）ALL-PASS 才 `pnpm build` 才 commit
   - 替换映射修正：2690「无穷方法对象」是 Proxy 任意方法返回方法名，**与 Object.create 无关**（早期印象比对误判，说明相似度比对必须核对英文题名/题面）；Object.create 无对应力扣题 → 留在必要性排查名单
   - 收尾批（`4be3b1b`）：02 剩余 30 题经必要性报告后用户决定**全部保留**，题页头部行统一追加「来源：面试手写题（非力扣）」+ 02 总索引 tip 两级标记；删除造成的子目录编号断档一次性 git mv 重排（01→01-05、02→01-05、03→01-08、06→01）并同步 5 个索引与 showcase 4 处旧编号链接；期间触发 PowerShell `Ren` 别名事故（见 Gotchas）
