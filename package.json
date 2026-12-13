@@ -1,5 +1,7 @@
 {
   "type": "module",
+  "author": "monon98",
+  "license": "MIT",
   "scripts": {
     "dev": "vitepress dev",
     "build": "vitepress build",
